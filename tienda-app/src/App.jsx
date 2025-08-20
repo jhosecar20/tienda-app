@@ -13,7 +13,7 @@ function Menu() {
         <button onClick={() => setSeccion('contacto')}>Contacto</button>
       </div>
 
-      <div style={{ marginTop: '20px' }}>
+      <div style={{ margin: '20px' }}>
         {seccion === 'inicio' && <h2>Bienvenido a la página de inicio</h2>}
         {seccion === 'productos' && <h2>Estos son nuestros productos</h2>}
         {seccion === 'carrito' && <h2>Tu carrito está vacío</h2>}
@@ -24,6 +24,29 @@ function Menu() {
 
   );
 }
-function 
 
-export default Menu;
+function Card({ title, description, image }) {
+  const [cantidad, setCantidad] = useState(0);
+
+  const incrementar = () => setCantidad(cantidad + 1);
+  const decrementar = () => {
+    if (cantidad > 0) setCantidad(cantidad - 1);
+  };
+
+  return (
+    <div className="card">
+      <img src={image} alt={title} />
+      <h2>{title}</h2>
+      <p>{description}</p>
+
+      <div className="contador">
+        <button onClick={decrementar}>-</button>
+        <span>{cantidad}</span>
+        <button onClick={incrementar}>+</button>
+      </div>
+    </div>
+  );
+}
+
+
+export {Menu,Card}
